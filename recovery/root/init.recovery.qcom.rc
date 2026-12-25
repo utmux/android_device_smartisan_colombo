@@ -1,0 +1,4 @@
+# Match the original Colombo normal-boot UFS alias in recovery.
+on fs
+    wait /dev/block/platform/soc/624000.ufshc/by-name/system 10
+    symlink /dev/block/platform/soc/624000.ufshc /dev/block/bootdevice

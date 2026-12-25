@@ -15,4 +15,6 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/mk_colombo.mk
+    $(LOCAL_DIR)/lineage_colombo.mk
+
+COMMON_LUNCH_CHOICES := lineage_colombo-userdebug

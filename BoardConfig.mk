@@ -30,7 +30,6 @@ DEVICE_PATH := device/smartisan/colombo
 TARGET_KERNEL_CONFIG := mokee_colombo_defconfig
 
 # HAX: SELinux Permissive - Remove ASAP
-BOARD_KERNEL_CMDLINE += androidboot.selinux=permissive
 
 # Bluetooth
 BOARD_BLUETOOTH_BDROID_BUILDCFG_INCLUDE_DIR := $(DEVICE_PATH)/bluetooth
@@ -43,3 +42,6 @@ TARGET_BOARD_INFO_FILE := $(DEVICE_PATH)/board-info.txt
 
 # inherit from the proprietary version
 -include vendor/smartisan/colombo/BoardConfigVendor.mk
+
+# Colombo ships matched OEM 32/64-bit audio.primary HAL blobs.
+TARGET_PROVIDES_AUDIO_PRIMARY := true

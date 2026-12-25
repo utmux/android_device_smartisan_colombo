@@ -23,12 +23,12 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/product_launched_with_m.mk)
 $(call inherit-product, device/smartisan/colombo/device.mk)
 
 # Inherit some common MK stuff.
-$(call inherit-product, vendor/mk/config/common_full_phone.mk)
+$(call inherit-product, vendor/lineage/config/common_full_phone.mk)
 
 PRODUCT_PROPERTY_OVERRIDES += \
     ro.mk.maintainer=XiNGRZ
 
-PRODUCT_NAME := mk_colombo
+PRODUCT_NAME := lineage_colombo
 PRODUCT_BRAND := SMARTISAN
 PRODUCT_DEVICE := colombo
 PRODUCT_MANUFACTURER := smartisan
@@ -45,6 +45,6 @@ BUILD_FINGERPRINT := SMARTISAN/colombo/colombo:6.0.1/MXB48T/1:user/release-keys
 # Sign bootable images
 PRODUCT_SUPPORTS_VERITY := true
 PRODUCT_SUPPORTS_BOOT_SIGNER := true
-PRODUCT_VERITY_SIGNING_KEY := build/target/product/security/verity
+PRODUCT_VERITY_SIGNING_KEY := build/make/target/product/security/verity
 
 TARGET_VENDOR := Smartisan

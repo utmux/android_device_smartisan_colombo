@@ -34,6 +34,14 @@ PRODUCT_DEVICE := colombo
 PRODUCT_MANUFACTURER := smartisan
 PRODUCT_MODEL := SM919
 
+# Optional owner-provided public key for private userdebug diagnostics.
+# No public key is stored in the device tree; adbd authentication stays enabled.
+ifeq ($(TARGET_BUILD_VARIANT),userdebug)
+ifneq ($(strip $(M1L_OWNER_ADB_PUBKEY)),)
+PRODUCT_ADB_KEYS := $(M1L_OWNER_ADB_PUBKEY)
+endif
+endif
+
 PRODUCT_GMS_CLIENTID_BASE := android-smartisan
 
 PRODUCT_BUILD_PROP_OVERRIDES += \

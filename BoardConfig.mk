@@ -26,6 +26,9 @@
 
 DEVICE_PATH := device/smartisan/colombo
 
+# Colombo battery/USB health attributes
+BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
+
 # Kernel
 TARGET_KERNEL_CONFIG := mokee_colombo_defconfig
 

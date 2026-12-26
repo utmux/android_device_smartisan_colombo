@@ -17,3 +17,14 @@ genfscon sysfs /devices/soc/6a00000.ssusb/power_supply/usb/type u:object_r:sysfs
 genfscon sysfs /devices/soc/6a00000.ssusb/power_supply/usb/online u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/soc/6a00000.ssusb/power_supply/usb/current_max u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/soc/6a00000.ssusb/power_supply/usb/voltage_max u:object_r:sysfs_batteryinfo:s0
+
+# Colombo LCD and red notification LED: exact QCOM device paths.
+# DT mdss_mdp@900000 creates its primary framebuffer OF child.
+# The enabled leds-qpnp child directly precedes the observed flash LED 25.
+genfscon sysfs /devices/soc/900000.qcom,mdss_mdp/900000.qcom,mdss_mdp:qcom,mdss_fb_primary/leds/lcd-backlight u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/soc/leds-qpnp-24/leds/red u:object_r:sysfs_leds:s0
+
+# The legacy keypad framework exposes just these two independently typed controls.
+genfscon proc /keypad u:object_r:proc_smartisan_keypad_dir:s0
+genfscon proc /keypad/home_touch u:object_r:proc_smartisan_keypad_node:s0
+genfscon proc /keypad/home_press u:object_r:proc_smartisan_keypad_node:s0

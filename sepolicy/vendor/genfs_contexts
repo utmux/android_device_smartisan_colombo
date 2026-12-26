@@ -38,3 +38,10 @@ genfscon sysfs /devices/soc/soc:qcom,bcl/power_supply/bcl/type u:object_r:sysfs_
 genfscon sysfs /devices/soc/msm-bcl-14/power_supply/fg_adc/type u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/dc/type u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/soc/75b5000.i2c/i2c-7/7-001d/power_supply/parallel/type u:object_r:sysfs_batteryinfo:s0
+
+# Exact battery state attributes read by the original HVDCP daemon.
+genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/allow_hvdcp3 u:object_r:sysfs_smartisan_hvdcp_status:s0
+genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/input_current_max u:object_r:sysfs_smartisan_hvdcp_status:s0
+genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/dp_dm u:object_r:sysfs_smartisan_hvdcp_status:s0
+genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/system_temp_level u:object_r:sysfs_smartisan_hvdcp_status:s0
+genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/input_current_limited u:object_r:sysfs_smartisan_hvdcp_status:s0

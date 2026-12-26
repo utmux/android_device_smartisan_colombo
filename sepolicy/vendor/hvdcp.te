@@ -1,0 +1,6 @@
+# The OEM hvdcp_opti reads these hardware status attributes. No charger
+# control writes, thermal limits, BCL protection or charging votes are changed.
+type sysfs_smartisan_hvdcp_status, fs_type, sysfs_type;
+allow hvdcp sysfs_smartisan_hvdcp_status:file { getattr open read };
+# The already-labeled battery present attribute uses sysfs_batteryinfo.
+allow hvdcp sysfs_batteryinfo:file { getattr open read };

@@ -1,0 +1,14 @@
+# FPC's real navigation path enables touch-to-wake via this single sysfs node.
+type sysfs_smartisan_fpc_wakeup, fs_type, sysfs_type;
+allow hal_fingerprint_default sysfs_smartisan_fpc_wakeup:file { getattr open write };
+# Preserve the existing init ownership assignment on the newly labeled node.
+allow vendor_init sysfs_smartisan_fpc_wakeup:file setattr;
+
+# The original nav_event_init creates uinput-fpc (KEY_BACK=158).
+# /dev/uinput alone is owned by system through vendor ueventd; /dev/uhid remains
+# uhid:uhid and this HAL is not added to the uhid group. Both nodes use the
+# unchanged platform uhid_device label; restrict the allowed driver ioctls.
+allow hal_fingerprint_default uhid_device:chr_file { getattr open write ioctl };
+allowxperm hal_fingerprint_default uhid_device:chr_file ioctl {
+    UI_DEV_CREATE UI_DEV_DESTROY UI_SET_EVBIT UI_SET_KEYBIT
+};

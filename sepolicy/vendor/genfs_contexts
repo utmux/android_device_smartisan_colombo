@@ -28,3 +28,6 @@ genfscon sysfs /devices/soc/leds-qpnp-24/leds/red u:object_r:sysfs_leds:s0
 genfscon proc /keypad u:object_r:proc_smartisan_keypad_dir:s0
 genfscon proc /keypad/home_touch u:object_r:proc_smartisan_keypad_node:s0
 genfscon proc /keypad/home_press u:object_r:proc_smartisan_keypad_node:s0
+
+# Exact FPC navigation control; no generic sysfs write access.
+genfscon sysfs /devices/soc/soc:fpc1020/wakeup_enable u:object_r:sysfs_smartisan_fpc_wakeup:s0

@@ -6,3 +6,7 @@ allow hal_lineage_touch_default proc_smartisan_keypad_node:file rw_file_perms;
 # Only these two controls are assigned the existing service UID at boot.
 allow vendor_init proc_smartisan_keypad_dir:dir search;
 allow vendor_init proc_smartisan_keypad_node:file setattr;
+
+# The original device KeyHandler runs in system_server and reads scan codes.
+allow system_server proc_smartisan_keypad_dir:dir search;
+allow system_server proc_smartisan_keypad_node:file { getattr open read };

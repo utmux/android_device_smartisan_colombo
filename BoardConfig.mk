@@ -26,6 +26,9 @@
 
 DEVICE_PATH := device/smartisan/colombo
 
+# PON0 reports Linux KEY_HOMEPAGE. Only the off-mode charger treats it as power.
+BOARD_CHARGER_ALT_POWER_KEY := KEY_HOMEPAGE
+
 # Colombo battery/USB health attributes
 BOARD_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor
 

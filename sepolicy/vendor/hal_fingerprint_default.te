@@ -4,6 +4,11 @@ allow hal_fingerprint_default sysfs_smartisan_fpc_wakeup:file { getattr open wri
 # Preserve the existing init ownership assignment on the newly labeled node.
 allow vendor_init sysfs_smartisan_fpc_wakeup:file setattr;
 
+# The vendor HAL opens this single poll/ack node read-write.
+type sysfs_smartisan_fpc_irq, fs_type, sysfs_type;
+allow hal_fingerprint_default sysfs_smartisan_fpc_irq:file { getattr open read write };
+allow vendor_init sysfs_smartisan_fpc_irq:file setattr;
+
 # The original nav_event_init creates uinput-fpc (KEY_BACK=158).
 # /dev/uinput alone is owned by system through vendor ueventd; /dev/uhid remains
 # uhid:uhid and this HAL is not added to the uhid group. Both nodes use the
@@ -12,3 +17,9 @@ allow hal_fingerprint_default uhid_device:chr_file { getattr open write ioctl };
 allowxperm hal_fingerprint_default uhid_device:chr_file ioctl {
     UI_DEV_CREATE UI_DEV_DESTROY UI_SET_EVBIT UI_SET_KEYBIT
 };
+
+# Colombo launched on API 23. FingerprintService passes the per-user
+# /data/system/users/<id>/fpdata directory to setActiveGroup on Android Q.
+# The framework owns the directory; the HAL manages files inside it.
+allow hal_fingerprint_default fingerprintd_data_file:dir { search getattr open read write add_name remove_name };
+allow hal_fingerprint_default fingerprintd_data_file:file { create getattr open read write rename unlink };

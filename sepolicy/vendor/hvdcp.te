@@ -1,6 +1,22 @@
-# The OEM hvdcp_opti reads these hardware status attributes. No charger
-# control writes, thermal limits, BCL protection or charging votes are changed.
+# Keep the four charger status attributes read-only for hvdcp.
 type sysfs_smartisan_hvdcp_status, fs_type, sysfs_type;
 allow hvdcp sysfs_smartisan_hvdcp_status:file { getattr open read };
+
+# Only the dedicated DP/DM command node is used for HVDCP negotiation.
+type sysfs_smartisan_hvdcp_dp_dm, fs_type, sysfs_type;
+allow hvdcp sysfs_smartisan_hvdcp_dp_dm:file { getattr open read write };
+
 # The already-labeled battery present attribute uses sysfs_batteryinfo.
 allow hvdcp sysfs_batteryinfo:file { getattr open read };
+
+# The OEM daemon also reads the charging thermal level; only thermal-engine may write it.
+allow hvdcp sysfs_smartisan_thermal_level:file { getattr open read };
+
+# Exact Smartisan charger thermal mitigation attribute; no other HVDCP writes.
+type sysfs_smartisan_thermal_level, fs_type, sysfs_type;
+allow thermal-engine sysfs_smartisan_thermal_level:file { getattr open read write };
+
+# The legacy thermal daemon binds these two filesystem sockets itself.
+# File contexts are not kernel create-time rules, so use named transitions.
+type_transition thermal-engine socket_device:sock_file thermal_socket "thermal-perfd-send-client";
+type_transition thermal-engine socket_device:sock_file thermal_socket "thermal-perfd-recv-client";

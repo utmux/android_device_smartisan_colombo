@@ -1,0 +1,3 @@
+# USB MTP buffer initialization, restricted to the two actual g_android module nodes.
+type sysfs_smartisan_mtp_buffer, fs_type, sysfs_type;
+allow qti_init_shell sysfs_smartisan_mtp_buffer:file { getattr open read write };

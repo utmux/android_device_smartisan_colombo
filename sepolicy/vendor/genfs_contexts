@@ -28,9 +28,16 @@ genfscon sysfs /devices/soc/leds-qpnp-24/leds/red u:object_r:sysfs_leds:s0
 genfscon proc /keypad u:object_r:proc_smartisan_keypad_dir:s0
 genfscon proc /keypad/home_touch u:object_r:proc_smartisan_keypad_node:s0
 genfscon proc /keypad/home_press u:object_r:proc_smartisan_keypad_node:s0
+# Four physical side-key remap codes, read-only to system_server.
+genfscon proc /keypad/left_down u:object_r:proc_smartisan_sidekey_node:s0
+genfscon proc /keypad/left_up u:object_r:proc_smartisan_sidekey_node:s0
+genfscon proc /keypad/right_down u:object_r:proc_smartisan_sidekey_node:s0
+genfscon proc /keypad/right_up u:object_r:proc_smartisan_sidekey_node:s0
 
 # Exact FPC navigation control; no generic sysfs write access.
 genfscon sysfs /devices/soc/soc:fpc1020/wakeup_enable u:object_r:sysfs_smartisan_fpc_wakeup:s0
+# FPC HAL polls the IRQ level and acknowledges timing on this one attribute.
+genfscon sysfs /devices/soc/soc:fpc1020/irq u:object_r:sysfs_smartisan_fpc_irq:s0
 
 # Actual read-only power-supply type nodes enumerated by the Q health HAL.
 genfscon sysfs /devices/soc/qpnp-fg-17/power_supply/bms/type u:object_r:sysfs_batteryinfo:s0
@@ -39,9 +46,22 @@ genfscon sysfs /devices/soc/msm-bcl-14/power_supply/fg_adc/type u:object_r:sysfs
 genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/dc/type u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/soc/75b5000.i2c/i2c-7/7-001d/power_supply/parallel/type u:object_r:sysfs_batteryinfo:s0
 
-# Exact battery state attributes read by the original HVDCP daemon.
+# Separate the DP/DM command interface from read-only charger status.
 genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/allow_hvdcp3 u:object_r:sysfs_smartisan_hvdcp_status:s0
 genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/input_current_max u:object_r:sysfs_smartisan_hvdcp_status:s0
-genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/dp_dm u:object_r:sysfs_smartisan_hvdcp_status:s0
-genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/system_temp_level u:object_r:sysfs_smartisan_hvdcp_status:s0
+genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/dp_dm u:object_r:sysfs_smartisan_hvdcp_dp_dm:s0
+# Thermal mitigation control (not a generic HVDCP write permission).
+genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/system_temp_level u:object_r:sysfs_smartisan_thermal_level:s0
 genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/input_current_limited u:object_r:sysfs_smartisan_hvdcp_status:s0
+# Read-only charger pulse limit reported by the OEM daemon.
+genfscon sysfs /devices/soc/qpnp-smbcharger-16/power_supply/battery/max_pulse_allowed u:object_r:sysfs_smartisan_hvdcp_status:s0
+
+
+# Existing subsystem labels for real legacy KGSL class and two UIO name attributes.
+genfscon sysfs /class/kgsl u:object_r:sysfs_kgsl:s0
+genfscon sysfs /devices/soc/70000.qcom,msm-core/uio/uio1/name u:object_r:sysfs_uio_file:s0
+genfscon sysfs /devices/soc/70000.qcom,msm-thermal/uio/uio2/name u:object_r:sysfs_uio_file:s0
+
+# Legacy g_android owns these two MTP buffer tunables in this kernel.
+genfscon sysfs /module/g_android/parameters/mtp_tx_req_len u:object_r:sysfs_smartisan_mtp_buffer:s0
+genfscon sysfs /module/g_android/parameters/mtp_rx_req_len u:object_r:sysfs_smartisan_mtp_buffer:s0

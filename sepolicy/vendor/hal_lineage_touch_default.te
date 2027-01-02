@@ -10,3 +10,10 @@ allow vendor_init proc_smartisan_keypad_node:file setattr;
 # The original device KeyHandler runs in system_server and reads scan codes.
 allow system_server proc_smartisan_keypad_dir:dir search;
 allow system_server proc_smartisan_keypad_node:file { getattr open read };
+
+
+# Only the four explicitly labelled physical side keys, not all /proc/keypad files.
+type proc_smartisan_sidekey_node, fs_type, proc_type;
+allow system_server proc_smartisan_sidekey_node:file { getattr open read };
+# Legacy init sets ownership for these root-created 0600 proc entries.
+allow vendor_init proc_smartisan_sidekey_node:file setattr;

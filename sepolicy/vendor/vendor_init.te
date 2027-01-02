@@ -1,0 +1,2 @@
+# stat(2) for "wait /dev/sensors" during vendor init; no device I/O.
+allow vendor_init sensors_device:chr_file getattr;
